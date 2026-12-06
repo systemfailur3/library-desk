@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ t('auth.login_title') }} · {{ t('app.name') }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5 col-lg-4">
+    <div class="card">
+      <div class="card-body p-4">
+        <div class="text-center mb-3">
+          <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 text-primary mb-2"
+               style="width:56px; height:56px; font-size:1.6rem;">
+            <i class="bi bi-box-arrow-in-right"></i>
+          </div>
+          <h1 class="h4 mb-0">{{ t('auth.login_title') }}</h1>
+        </div>
+
+        <form method="post" novalidate>
+          {{ form.hidden_tag() }}
+
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.username.id }}">{{ t('field.username') }}</label>
+            {{ form.username(class="form-control", autofocus=true) }}
+            {% for e in form.username.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.password.id }}">{{ t('field.password') }}</label>
+            {{ form.password(class="form-control") }}
+            {% for e in form.password.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+          </div>
+
+          <div class="form-check mb-3">
+            {{ form.remember(class="form-check-input") }}
+            <label class="form-check-label" for="{{ form.remember.id }}">{{ t('field.remember') }}</label>
+          </div>
+
+          <button class="btn btn-primary w-100" type="submit">
+            <i class="bi bi-box-arrow-in-right me-1"></i>{{ t('btn.login') }}
+          </button>
+        </form>
+
+        <p class="text-center small mt-3 mb-0">
+          {{ t('auth.no_account') }}
+          <a href="{{ url_for('auth.register') }}" class="text-decoration-none fw-semibold">
+            {{ t('auth.register_here') }}
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

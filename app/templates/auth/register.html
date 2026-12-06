@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ t('auth.register_title') }} · {{ t('app.name') }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body p-4">
+        <div class="text-center mb-3">
+          <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 text-primary mb-2"
+               style="width:56px; height:56px; font-size:1.6rem;">
+            <i class="bi bi-person-plus"></i>
+          </div>
+          <h1 class="h4 mb-0">{{ t('auth.register_title') }}</h1>
+        </div>
+
+        <form method="post" novalidate>
+          {{ form.hidden_tag() }}
+
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.username.id }}">{{ t('field.username') }}</label>
+            {{ form.username(class="form-control", autofocus=true) }}
+            {% for e in form.username.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.email.id }}">{{ t('field.email') }}</label>
+            {{ form.email(class="form-control", type="email") }}
+            {% for e in form.email.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="{{ form.password.id }}">{{ t('field.password') }}</label>
+              {{ form.password(class="form-control") }}
+              {% for e in form.password.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="{{ form.password2.id }}">{{ t('field.password2') }}</label>
+              {{ form.password2(class="form-control") }}
+              {% for e in form.password2.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+          </div>
+
+          <button class="btn btn-primary w-100" type="submit">
+            <i class="bi bi-check2-circle me-1"></i>{{ t('btn.register') }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

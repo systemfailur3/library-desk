@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ t('admin.books_title') }} · {{ t('app.name') }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <h1 class="h3 mb-0 section-title">
+    <i class="bi bi-book text-primary"></i> {{ t('admin.books_title') }}
+  </h1>
+  <a href="{{ url_for('admin.book_new') }}" class="btn btn-success">
+    <i class="bi bi-plus-circle me-1"></i>{{ t('btn.add_book') }}
+  </a>
+</div>
+
+<div class="table-wrap">
+  <table class="table table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th>#</th><th>{{ t('th.title') }}</th><th>{{ t('th.author') }}</th><th>{{ t('book.isbn') }}</th>
+        <th>{{ t('th.category') }}</th><th class="text-center">{{ t('th.available') }}</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in books %}
+        <tr>
+          <td class="text-muted">{{ b.id }}</td>
+          <td class="fw-semibold">{{ b.localized_title }}</td>
+          <td>{{ b.author }}</td>
+          <td><small class="text-muted">{{ b.isbn or '—' }}</small></td>
+          <td>
+            {% if b.category %}
+              <span class="badge bg-light text-secondary border">{{ b.category.localized_name }}</span>
+            {% else %}<small class="text-muted">—</small>{% endif %}
+          </td>
+          <td class="text-center">
+            {% if b.copies_available > 0 %}
+              <span class="badge bg-success-subtle text-success border border-success-subtle">
+                {{ b.copies_available }} / {{ b.copies_total }}
+              </span>
+            {% else %}
+              <span class="badge bg-danger-subtle text-danger border border-danger-subtle">
+                0 / {{ b.copies_total }}
+              </span>
+            {% endif %}
+          </td>
+          <td class="text-end">
+            <a href="{{ url_for('admin.book_edit', book_id=b.id) }}"
+               class="btn btn-sm btn-outline-primary">
+              <i class="bi bi-pencil"></i> {{ t('btn.edit') }}
+            </a>
+            <form method="post"
+                  action="{{ url_for('admin.book_delete', book_id=b.id) }}"
+                  class="d-inline"
+                  onsubmit="return confirm('{{ t('confirm.delete_book', title=b.title)|e }}');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="btn btn-sm btn-outline-danger">
+                <i class="bi bi-trash"></i> {{ t('btn.delete') }}
+              </button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">{{ t('admin.books_empty') }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

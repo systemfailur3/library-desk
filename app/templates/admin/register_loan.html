@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ t('admin.register_loan_title') }} · {{ t('app.name') }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h1 class="h4 mb-3">
+      <i class="bi bi-plus-circle text-success me-1"></i>{{ t('admin.register_loan_title') }}
+    </h1>
+
+    <form method="post" class="card">
+      <div class="card-body p-4">
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.username.id }}">{{ t('field.reader_login') }}</label>
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-person text-muted"></i></span>
+            {{ form.username(class="form-control") }}
+          </div>
+          <div class="form-text">{{ t('help.reader_login') }}</div>
+          {% for e in form.username.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.book_id.id }}">{{ t('field.book_id') }}</label>
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-book text-muted"></i></span>
+            {{ form.book_id(class="form-control") }}
+          </div>
+          <div class="form-text">{{ t('help.book_id') }}</div>
+          {% for e in form.book_id.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <a href="{{ url_for('admin.loans') }}" class="btn btn-outline-secondary">
+            {{ t('btn.cancel') }}
+          </a>
+          <button class="btn btn-success" type="submit">
+            <i class="bi bi-check2 me-1"></i>{{ t('btn.loan_out') }}
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

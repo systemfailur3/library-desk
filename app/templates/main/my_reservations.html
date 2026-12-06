@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ t('res.my_title') }} · {{ t('app.name') }}{% endblock %}
+
+{% block content %}
+<h1 class="h3 section-title">
+  <i class="bi bi-clock-history text-primary"></i> {{ t('res.my_title') }}
+</h1>
+
+{% if items %}
+  <div class="table-wrap">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>{{ t('th.title') }}</th><th>{{ t('th.author') }}</th>
+          <th>{{ t('th.reservation_date') }}</th><th>{{ t('th.status') }}</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in items %}
+          <tr>
+            <td>{{ r.book.localized_title }}</td>
+            <td>{{ r.book.author }}</td>
+            <td>{{ r.reservation_date }}</td>
+            <td>
+              {% if r.status == 'active' %}
+                <span class="badge bg-warning text-dark">{{ t('badge.res_active') }}</span>
+              {% elif r.status == 'fulfilled' %}
+                <span class="badge bg-success">{{ t('badge.res_fulfilled') }}</span>
+              {% else %}
+                <span class="badge bg-secondary">{{ t('badge.res_cancelled') }}</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              {% if r.status == 'active' %}
+                <form method="post"
+                      action="{{ url_for('main.cancel_reservation', res_id=r.id) }}"
+                      onsubmit="return confirm('{{ t('confirm.cancel_reservation') }}');">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-x-circle me-1"></i>{{ t('btn.cancel') }}
+                  </button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="alert alert-info">
+    <i class="bi bi-info-circle me-1"></i>{{ t('res.empty') }}
+  </div>
+{% endif %}
+{% endblock %}

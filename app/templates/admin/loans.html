@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ t('admin.loans_title') }} · {{ t('app.name') }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <h1 class="h3 mb-0 section-title">
+    <i class="bi bi-bookmark-check text-primary"></i> {{ t('admin.loans_title') }}
+  </h1>
+  <a href="{{ url_for('admin.loan_new') }}" class="btn btn-success">
+    <i class="bi bi-plus-circle me-1"></i>{{ t('btn.register_loan') }}
+  </a>
+</div>
+
+<div class="table-wrap">
+  <table class="table table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th>#</th><th>{{ t('th.reader') }}</th><th>{{ t('th.book') }}</th>
+        <th>{{ t('th.borrowed') }}</th><th>{{ t('th.due_date') }}</th><th>{{ t('th.status') }}</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for l in loans %}
+        <tr>
+          <td class="text-muted">{{ l.id }}</td>
+          <td class="fw-semibold">
+            <i class="bi bi-person-circle text-muted me-1"></i>{{ l.user.username }}
+          </td>
+          <td>
+            <div class="fw-semibold">{{ l.book.localized_title }}</div>
+            <small class="text-muted">{{ l.book.author }}</small>
+          </td>
+          <td><small>{{ l.loan_date }}</small></td>
+          <td><small>{{ l.due_date }}</small></td>
+          <td>
+            {% if l.status == 'overdue' %}
+              <span class="badge bg-danger">
+                <i class="bi bi-exclamation-triangle me-1"></i>{{ t('badge.overdue') }}
+              </span>
+            {% else %}
+              <span class="badge bg-success">{{ t('badge.active') }}</span>
+            {% endif %}
+          </td>
+          <td class="text-end">
+            <form method="post" action="{{ url_for('admin.loan_return', loan_id=l.id) }}"
+                  class="d-inline"
+                  onsubmit="return confirm('{{ t('confirm.return') }}');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="btn btn-sm btn-outline-primary">
+                <i class="bi bi-arrow-return-left me-1"></i>{{ t('btn.return') }}
+              </button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">{{ t('admin.loans_empty') }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

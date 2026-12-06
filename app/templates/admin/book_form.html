@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ t('admin.edit_book') if mode == 'edit' else t('admin.add_book') }} · {{ t('app.name') }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <h1 class="h4 mb-3">
+      {% if mode == 'edit' %}
+        <i class="bi bi-pencil-square text-primary me-1"></i>
+        {{ t('admin.edit_book') }} {{ book.title }}
+      {% else %}
+        <i class="bi bi-plus-circle text-success me-1"></i>
+        {{ t('admin.add_book') }}
+      {% endif %}
+    </h1>
+
+    <form method="post" class="card">
+      <div class="card-body p-4">
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.title.id }}">{{ t('field.title') }}</label>
+          {{ form.title(class="form-control") }}
+          {% for e in form.title.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.author.id }}">{{ t('field.author') }}</label>
+          {{ form.author(class="form-control") }}
+          {% for e in form.author.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label" for="{{ form.isbn.id }}">{{ t('field.isbn') }}</label>
+            {{ form.isbn(class="form-control") }}
+            {% for e in form.isbn.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-md-3 mb-3">
+            <label class="form-label" for="{{ form.year.id }}">{{ t('field.year') }}</label>
+            {{ form.year(class="form-control") }}
+            {% for e in form.year.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-md-3 mb-3">
+            <label class="form-label" for="{{ form.copies_total.id }}">{{ t('field.copies') }}</label>
+            {{ form.copies_total(class="form-control") }}
+            {% for e in form.copies_total.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="{{ form.category_id.id }}">{{ t('field.category') }}</label>
+          {{ form.category_id(class="form-select") }}
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <a href="{{ url_for('admin.books') }}" class="btn btn-outline-secondary">
+            {{ t('btn.cancel') }}
+          </a>
+          <button class="btn btn-primary" type="submit">
+            <i class="bi bi-check2 me-1"></i>{{ t('btn.save') }}
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

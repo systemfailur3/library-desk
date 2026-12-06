@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}{{ t('loans.my_title') }} · {{ t('app.name') }}{% endblock %}
+
+{% block content %}
+<h1 class="h3 section-title">
+  <i class="bi bi-bookmark text-primary"></i> {{ t('loans.my_title') }}
+</h1>
+
+<h2 class="h5 mb-3"><i class="bi bi-hourglass-split me-1 text-warning"></i>{{ t('loans.active_heading') }}</h2>
+{% if active %}
+  <div class="table-wrap mb-4">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>{{ t('th.title') }}</th><th>{{ t('th.author') }}</th>
+          <th>{{ t('th.loan_date') }}</th><th>{{ t('th.due_date') }}</th>
+          <th>{{ t('th.status') }}</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for l in active %}
+          <tr>
+            <td>{{ l.book.localized_title }}</td>
+            <td>{{ l.book.author }}</td>
+            <td>{{ l.loan_date }}</td>
+            <td>{{ l.due_date }}</td>
+            <td>
+              {% if l.status == 'overdue' or l.is_overdue() %}
+                <span class="badge bg-danger">{{ t('badge.overdue') }}</span>
+              {% else %}
+                <span class="badge bg-success">{{ t('badge.active') }}</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <form method="post"
+                    action="{{ url_for('main.return_book', loan_id=l.id) }}"
+                    onsubmit="return confirm('{{ t('confirm.return_book', title=l.book.localized_title) }}')">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-sm btn-outline-secondary">
+                  <i class="bi bi-box-arrow-in-left me-1"></i>{{ t('btn.return') }}
+                </button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="alert alert-info">
+    <i class="bi bi-info-circle me-1"></i>{{ t('loans.empty_active') }}
+  </div>
+{% endif %}
+
+<h2 class="h5 mb-3 mt-4"><i class="bi bi-clock-history me-1 text-muted"></i>{{ t('loans.history_heading') }}</h2>
+{% if history %}
+  <div class="table-wrap">
+    <table class="table table-sm align-middle mb-0">
+      <thead>
+        <tr><th>{{ t('th.title') }}</th><th>{{ t('th.author') }}</th><th>{{ t('th.borrowed') }}</th><th>{{ t('th.returned') }}</th></tr>
+      </thead>
+      <tbody>
+        {% for l in history %}
+          <tr>
+            <td>{{ l.book.localized_title }}</td>
+            <td>{{ l.book.author }}</td>
+            <td>{{ l.loan_date }}</td>
+            <td>{{ l.return_date }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="text-muted">{{ t('loans.empty_history') }}</p>
+{% endif %}
+{% endblock %}

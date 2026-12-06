@@ -1,0 +1,12 @@
+{# Generated cover underneath, real cover on top if it loads. #}
+{% macro cover(book, large=False) -%}
+<div class="gen-cover{{ ' gen-cover-lg' if large }}" style="--hue: {{ book.cover_hue }}">
+  <div class="gen-cover-text">
+    <span class="gen-cover-title">{{ book.localized_title }}</span>
+    <span class="gen-cover-author">{{ book.author }}</span>
+  </div>
+  {% if book.cover_image %}
+  <img src="{{ book.cover_image }}" alt="" loading="lazy" onerror="this.remove()">
+  {% endif %}
+</div>
+{%- endmacro %}

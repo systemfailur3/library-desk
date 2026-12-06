@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ t('admin.users_title') }} · {{ t('app.name') }}{% endblock %}
+
+{% block content %}
+<h1 class="h3 section-title">
+  <i class="bi bi-people text-primary"></i> {{ t('admin.users_title') }}
+</h1>
+
+<div class="table-wrap">
+  <table class="table table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th>#</th><th>{{ t('field.username') }}</th><th>{{ t('th.email') }}</th>
+        <th>{{ t('th.role') }}</th><th>{{ t('th.status') }}</th><th>{{ t('th.registered') }}</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+        <tr>
+          <td class="text-muted">{{ u.id }}</td>
+          <td class="fw-semibold">
+            <span class="user-avatar me-1 bg-primary text-white">{{ u.username[:1]|upper }}</span>
+            {{ u.username }}
+          </td>
+          <td><small>{{ u.email }}</small></td>
+          <td>
+            {% if u.role == 'admin' %}
+              <span class="badge bg-warning text-dark">
+                <i class="bi bi-shield-lock me-1"></i>{{ t('badge.admin') }}
+              </span>
+            {% else %}
+              <span class="badge bg-secondary">{{ t('badge.reader') }}</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if u.is_active %}
+              <span class="badge bg-success">{{ t('badge.user_active') }}</span>
+            {% else %}
+              <span class="badge bg-danger">{{ t('badge.user_blocked') }}</span>
+            {% endif %}
+          </td>
+          <td><small>{{ u.created_at.strftime('%Y-%m-%d') }}</small></td>
+          <td class="text-end">
+            {% if not u.is_admin %}
+              <form method="post" action="{{ url_for('admin.user_toggle', user_id=u.id) }}"
+                    class="d-inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-sm btn-outline-{{ 'danger' if u.is_active else 'success' }}">
+                  {% if u.is_active %}
+                    <i class="bi bi-lock me-1"></i>{{ t('btn.block') }}
+                  {% else %}
+                    <i class="bi bi-unlock me-1"></i>{{ t('btn.unblock') }}
+                  {% endif %}
+                </button>
+              </form>
+              <form method="post" action="{{ url_for('admin.user_delete', user_id=u.id) }}"
+                    class="d-inline"
+                    onsubmit="return confirm('{{ t('confirm.delete_user', name=u.username) }}')">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-sm btn-outline-danger ms-1">
+                  <i class="bi bi-trash me-1"></i>{{ t('btn.delete') }}
+                </button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  td .user-avatar { background: var(--brand-600) !important; }
+</style>
+{% endblock %}

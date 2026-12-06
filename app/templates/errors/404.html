@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}404 · {{ t('app.name') }}{% endblock %}
+{% block content %}
+<div class="error-page">
+  <div class="error-code">404</div>
+  <p class="error-lead">
+    <i class="bi bi-search me-1"></i>{{ t('err.404_lead') }}
+  </p>
+  <a class="btn btn-primary" href="{{ url_for('main.index') }}">
+    <i class="bi bi-arrow-left me-1"></i>{{ t('btn.back_catalog') }}
+  </a>
+</div>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}{{ t('admin.dashboard_title') }} · {{ t('app.name') }}{% endblock %}
+
+{% block content %}
+<h1 class="h3 section-title">
+  <i class="bi bi-speedometer2 text-primary"></i> {{ t('admin.dashboard_title') }}
+</h1>
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-lg-3">
+    <div class="card stat-card tone-primary">
+      <div class="stat-body">
+        <div class="stat-label">{{ t('stat.books_total') }}</div>
+        <div class="stat-value">{{ stats.books_total }}</div>
+        <i class="bi bi-book stat-icon"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card stat-card tone-info">
+      <div class="stat-body">
+        <div class="stat-label">{{ t('stat.readers') }}</div>
+        <div class="stat-value">{{ stats.readers_total }}</div>
+        <i class="bi bi-people stat-icon"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card stat-card tone-success">
+      <div class="stat-body">
+        <div class="stat-label">{{ t('stat.active_loans') }}</div>
+        <div class="stat-value">{{ stats.active_loans }}</div>
+        <i class="bi bi-bookmark-check stat-icon"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card stat-card tone-danger">
+      <div class="stat-body">
+        <div class="stat-label">{{ t('stat.overdue') }}</div>
+        <div class="stat-value">{{ stats.overdue_loans }}</div>
+        <i class="bi bi-exclamation-triangle stat-icon"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title mb-3"><i class="bi bi-trophy text-warning me-1"></i>{{ t('admin.top5_title') }}</h5>
+        {% if top %}
+          <ol class="list-group list-group-numbered list-group-flush">
+            {% for tt in top %}
+              <li class="list-group-item d-flex justify-content-between align-items-start border-0 ps-0">
+                <div class="ms-1 me-auto">
+                  <div class="fw-semibold">{{ tt.book.localized_title }}</div>
+                  <small class="text-muted">{{ tt.book.author }}</small>
+                </div>
+                <span class="badge bg-primary rounded-pill">{{ tt.borrows }}</span>
+              </li>
+            {% endfor %}
+          </ol>
+        {% else %}
+          <p class="text-muted mb-0">{{ t('common.no_data') }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title mb-3"><i class="bi bi-lightning-charge text-warning me-1"></i>{{ t('admin.shortcuts') }}</h5>
+        <div class="d-grid gap-2">
+          <a class="btn btn-outline-primary text-start" href="{{ url_for('admin.books') }}">
+            <i class="bi bi-book me-2"></i>{{ t('btn.manage_books') }}
+          </a>
+          <a class="btn btn-outline-primary text-start" href="{{ url_for('admin.categories') }}">
+            <i class="bi bi-tags me-2"></i>{{ t('btn.manage_categories') }}
+          </a>
+          <a class="btn btn-outline-primary text-start" href="{{ url_for('admin.users') }}">
+            <i class="bi bi-people me-2"></i>{{ t('btn.manage_users') }}
+          </a>
+          <a class="btn btn-outline-primary text-start" href="{{ url_for('admin.loans') }}">
+            <i class="bi bi-bookmark-check me-2"></i>{{ t('btn.active_loans') }}
+          </a>
+          <a class="btn btn-success text-start" href="{{ url_for('admin.loan_new') }}">
+            <i class="bi bi-plus-circle me-2"></i>{{ t('btn.register_loan') }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

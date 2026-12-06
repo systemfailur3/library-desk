@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}500 · {{ t('app.name') }}{% endblock %}
+{% block content %}
+<div class="error-page">
+  <div class="error-code">500</div>
+  <p class="error-lead">
+    <i class="bi bi-exclamation-triangle me-1"></i>{{ t('err.500_lead') }}
+  </p>
+  <p class="text-muted small">{{ t('err.500_hint') }}</p>
+  <a class="btn btn-primary" href="{{ url_for('main.index') }}">
+    <i class="bi bi-arrow-left me-1"></i>{{ t('btn.back_catalog') }}
+  </a>
+</div>
+{% endblock %}
