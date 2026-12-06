@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.db
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# local tool/editor state
+.claude/
+.cursor/
+.vscode/
+.idea/
