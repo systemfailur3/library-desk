@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+      DATABASE_URL: sqlite:////data/library.db
+      SESSION_COOKIE_SECURE: "0"   # plain http on localhost; keep "1" behind HTTPS
+    volumes:
+      - library-data:/data
+volumes:
+  library-data:
