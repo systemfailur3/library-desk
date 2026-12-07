@@ -9,7 +9,5 @@ venv/
 .coverage
 htmlcov/
 # local tool/editor state
-.claude/
-.cursor/
 .vscode/
 .idea/
